@@ -1,0 +1,1 @@
+Leer el PRD 000. Preservar opt-in público, no publicar secretos, validar cambios y reportar resultados reales. Generar lockfile y revisar dependencias antes de producción. No fusionar ni desplegar sin autorización.

@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import catalog from '../../data/catalog.json';
+export function getStaticPaths(){return catalog.projects.map(p=>({params:{slug:p.slug},props:{p}}));}
+const {p}=Astro.props;
+---
+<Base title={p.name}><a href="/projects/">← Catálogo</a><h1>{p.name}</h1><span class="tag">{p.category} / {p.status}</span><p>{p.description}</p><h2>Tecnologías</h2><p>{p.technologies.join(' · ')}</p><a class="button" href={p.url}>Repositorio GitHub ↗</a></Base>

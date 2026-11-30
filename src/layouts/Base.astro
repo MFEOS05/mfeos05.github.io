@@ -1,0 +1,5 @@
+---
+import '../styles/global.css';
+const {title='Engineering Portfolio'}=Astro.props;
+---
+<!doctype html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content="MFEOS05: ecosistema de ingeniería de software, arquitectura e inteligencia artificial."/><title>{title} | MFEOS05</title><link rel="icon" href="/branding/logo.png"/></head><body><a class="skip" href="#main">Saltar al contenido</a><header><nav><a class="brand" href="/"><img src="/branding/logo.png" alt="" width="42" height="42"/> MFEOS05</a><div class="links"><a href="/projects/">Proyectos</a><a href="/frameworks/">Frameworks</a><a href="https://github.com/MFEOS05">GitHub ↗</a></div></nav></header><main id="main"><slot/></main><footer>MFEOS05 · Engineering Portfolio <a href="https://github.com/MFEOS05">GitHub ↗</a></footer></body></html>
