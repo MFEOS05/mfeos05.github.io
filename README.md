@@ -217,7 +217,7 @@ and knowledge platform for the entire organization.
 | Public engineering portfolio | Live |
 | Responsive visual identity | Implemented |
 | Project catalog | Implemented |
-| Repository discovery | Initial implementation |
+| Repository discovery | Implemented (schema-validated, tested) |
 | Automated deployment | Operational |
 | Advanced documentation hub | Planned |
 | Global knowledge search | Planned |
