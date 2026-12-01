@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mfeos05.github.io/schemas/portfolio.schema.json",
+  "title": "MFEOS05 portfolio manifest",
+  "description": "Contrato de publicación (PRD 000, sección 6). Un repositorio público solo aparece en el portfolio si su portfolio.json cumple este esquema y portfolio.enabled es true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "slug", "name", "description", "category", "status", "technologies", "portfolio"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "slug": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" },
+    "description": { "type": "string", "maxLength": 500 },
+    "category": { "enum": ["frontend", "backend", "ai", "architecture", "security", "research", "other"] },
+    "status": { "enum": ["planned", "development", "beta", "stable", "maintenance", "archived"] },
+    "technologies": {
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+    },
+    "featured": { "type": "boolean" },
+    "portfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "showMetrics": { "type": "boolean" }
+      }
+    },
+    "docs": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "url": { "$ref": "#/$defs/httpsUrl" }
+        }
+      }
+    },
+    "demoUrl": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/httpsUrl" }] }
+  },
+  "$defs": {
+    "httpsUrl": { "type": "string", "maxLength": 2048, "pattern": "^https://[^\\s/?#]+[^\\s]*$" }
+  }
+}

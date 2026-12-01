@@ -4,4 +4,4 @@ import catalog from '../../data/catalog.json';
 export function getStaticPaths(){return catalog.projects.map(p=>({params:{slug:p.slug},props:{p}}));}
 const {p}=Astro.props;
 ---
-<Base title={p.name}><a href="/projects/">← Catálogo</a><h1>{p.name}</h1><span class="tag">{p.category} / {p.status}</span><p>{p.description}</p><h2>Tecnologías</h2><p>{p.technologies.join(' · ')}</p><a class="button" href={p.url}>Repositorio GitHub ↗</a></Base>
+<Base title={p.name}><a href="/projects/">← Catálogo</a><h1>{p.name}</h1><span class="tag">{p.category} / {p.status}</span><p>{p.description}</p><h2>Tecnologías</h2><p>{p.technologies.length?p.technologies.join(' · '):'Sin tecnologías declaradas.'}</p><dl class="meta">{p.license&&<><dt>Licencia</dt><dd>{p.license}</dd></>}{p.updatedAt&&<><dt>Última actividad en GitHub</dt><dd><time datetime={p.updatedAt}>{p.updatedAt.slice(0,10)}</time></dd></>}</dl>{p.docs?.length>0&&<><h2>Documentación</h2><ul>{p.docs.map(d=><li><a href={d.url} rel="noopener noreferrer">{d.title} ↗</a></li>)}</ul></>}{p.demoUrl&&<p><a href={p.demoUrl} rel="noopener noreferrer">Ver demo ↗</a></p>}<a class="button" href={p.url}>Repositorio GitHub ↗</a></Base>

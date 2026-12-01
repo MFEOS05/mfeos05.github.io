@@ -1,1 +1,22 @@
-{"name":"mfeos05-portfolio","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","sync":"node scripts/sync.mjs","test":"node --test"},"dependencies":{"astro":"5.16.0"}}
+{
+  "name": "mfeos05-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync": "node scripts/sync-repositories.mjs",
+    "check": "node scripts/validate-catalog.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "astro": "5.16.0"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1"
+  }
+}
